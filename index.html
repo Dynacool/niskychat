@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>niskychat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-theme="light">
+
+<!-- ══════════════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-bg-glow"></div>
+  <div class="auth-card">
+    <button class="topbar-btn auth-theme-toggle" id="auth-theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
+      <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <div class="tiny-credit auth-credit">made by faizan</div>
+    <div class="auth-brand">
+      <div class="auth-brand-icon">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M4 8C4 5.79 5.79 4 8 4h16c2.21 0 4 1.79 4 4v12c0 2.21-1.79 4-4 4h-4l-4 4-4-4H8c-2.21 0-4-1.79-4-4V8z" fill="url(#grad)"/><defs><linearGradient id="grad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+      </div>
+      <span class="auth-brand-name">niskychat</span>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign in</button>
+      <button class="auth-tab" data-tab="register">Create account</button>
+    </div>
+
+    <!-- Login form -->
+    <div id="form-login" class="auth-form">
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-field">
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+          <button class="pw-eye" data-target="login-password" tabindex="-1">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24M1 1l22 22"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="auth-error" id="login-error"></div>
+      <p class="auth-note">If you made an account before 5/19/26, it was deleted. Please create a new one.</p>
+      <button class="auth-submit" id="login-btn">Sign in</button>
+      <button class="auth-link-btn" id="reset-password-btn" type="button">Reset password</button>
+      <p class="auth-switch-link">No account? <a href="#" data-switch="register">Register</a></p>
+    </div>
+
+    <!-- Register form -->
+    <div id="form-register" class="auth-form" style="display:none">
+      <div class="field">
+        <label>Username (real name)</label>
+        <input type="text" id="reg-username" placeholder="faizan m... should be your name" maxlength="24" autocomplete="off" spellcheck="false"/>
+      </div>
+      <div class="field">
+        <label> School Email address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com, preferably school email" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-field">
+          <input type="password" id="reg-password" placeholder="At least 6 characters" autocomplete="new-password"/>
+          <button class="pw-eye" data-target="reg-password" tabindex="-1">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24M1 1l22 22"/></svg>
+          </button>
+        </div>
+        <div class="pw-meter"><div id="pw-meter-fill"></div></div>
+        <span class="pw-meter-label" id="pw-meter-label"></span>
+      </div>
+      <div class="auth-error" id="register-error"></div>
+      <p class="auth-note">If creating your account takes a while, reload the page and try signing in.</p>
+      <button class="auth-submit" id="register-btn">Create account</button>
+      <p class="auth-switch-link">Already have an account? <a href="#" data-switch="login">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- Mobile sidebar overlay (tap to close) -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ── Sidebar ───────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="workspace-name">niskychat</div>
+      <div class="sidebar-top-actions">
+        <button class="topbar-btn" id="admin-btn" style="display:none" title="Admin Panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+      
+        <button class="topbar-btn" id="theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="topbar-btn notif-btn-wrap" id="notif-toggle-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot" id="notif-dot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-scroll">
+      <!-- Spaces -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-header">
+          <span>Spaces</span>
+          <button class="sidebar-group-add" id="add-room-btn" title="New channel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div id="channel-list"></div>
+      </div>
+
+      <!-- Group chats -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-header">
+          <span>Group chats</span>
+          <button class="sidebar-group-add" id="add-group-btn" title="New group chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div id="group-list"></div>
+      </div>
+
+      <!-- DMs -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-header"><span>Direct Messages</span></div>
+        <!--
+        <div class="dm-search-wrap">
+          <svg class="dm-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2=" 16.65"/></svg>
+          <input type="text" id="dm-search-input" class="dm-search-input" placeholder="Search people…" autocomplete="off" spellcheck="false"/>
+          <button id="dm-search-clear" class="dm-search-clear" style="display:none">✕</button>
+        </div>
+      -->
+        <div id="dm-list"></div>
+      </div>
+
+      <div class="sidebar-group" id="hidden-dm-group" style="display:none">
+        <div class="sidebar-group-header">
+          <span>Hidden DMs</span>
+          <button class="sidebar-group-add" id="hidden-dm-toggle" title="Collapse hidden DMs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div id="hidden-dm-list"></div>
+      </div>
+    </div>
+
+    <!-- User strip at bottom -->
+    <div class="sidebar-user-strip" id="user-strip">
+      <div class="tiny-credit sidebar-credit">made by faizan</div>
+      <div class="strip-avatar" id="strip-avatar"></div>
+      <div class="strip-info">
+        <div class="strip-name" id="strip-name"></div>
+        <div class="strip-role" id="strip-role"></div>
+      </div>
+      <button class="topbar-btn" id="user-menu-trigger" title="Account options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Chat area ─────────────────────────────── -->
+  <div id="chat-area">
+
+    <!-- Header -->
+    <div id="chat-header">
+      <div class="chat-header-left">
+        <!-- Mobile: back to sidebar button -->
+        <button class="mobile-back-btn" id="mobile-back-btn" title="Back to channels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="chat-header-icon" id="chat-header-icon">#</div>
+        <div>
+          <div class="chat-header-title" id="chat-header-name">—</div>
+          <div class="chat-header-sub" id="chat-header-meta"></div>
+        </div>
+      </div>
+      <div class="chat-header-right" id="chat-header-right"></div>
+    </div>
+
+    <!-- Messages -->
+    <div id="messages-wrap">
+      <div class="empty-chat" id="welcome-state">
+        <div class="empty-icon">💬</div>
+        <div class="empty-title">Welcome to niskychat</div>
+        <div class="empty-sub">Pick a channel or DM to get started</div>
+      </div>
+    </div>
+
+    <!-- Reply preview bar -->
+    <div class="reply-bar" id="reply-bar" style="display:none">
+      <div class="reply-bar-inner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 00-4-4H4"/></svg>
+        <span class="reply-bar-author" id="reply-bar-author"></span>
+        <span class="reply-bar-text" id="reply-bar-text"></span>
+      </div>
+      <button class="reply-bar-cancel" id="reply-bar-cancel" title="Cancel reply">✕</button>
+    </div>
+
+    <!-- Typing -->
+    <div class="typing-row" id="typing-indicator"></div>
+
+    <!-- Upload preview -->
+    <div class="upload-bar" id="upload-preview" style="display:none">
+      <img class="upload-thumb" id="preview-img" src="" alt=""/>
+      <div class="upload-bar-info">
+        <span id="preview-name"></span>
+        <div class="upload-progress"><div id="upload-progress-fill"></div></div>
+      </div>
+      <button class="upload-cancel" id="preview-cancel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Locked notice (shown instead of input when room locked) -->
+    <div class="locked-bar" id="locked-bar" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      This channel is read-only. You don't have permission to send messages.
+    </div>
+
+    <!-- Input -->
+    <div class="input-area" id="input-area">
+      <div class="input-shell" id="input-shell">
+        <label class="attach-label" for="img-file-input" title="Attach image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </label>
+        <input type="file" id="img-file-input" accept="image/*" style="display:none"/>
+        <button type="button" class="attach-label" id="img-camera-btn" title="Take photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <textarea id="msg-input" placeholder="Select a conversation…" rows="1" disabled></textarea>
+        <button class="send-btn" id="send-btn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-hint">Enter to send · **bold** *italic* `code`</div>
+    </div>
+
+  </div>
+
+  <!-- ── Members panel ─────────────────────────── -->
+  <div id="members-panel">
+    <div class="members-header">Members</div>
+    <div id="members-list"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     OVERLAYS & POPUPS
+════════════════════════════════════════════════════ -->
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none">
+  <div id="lb-bg"></div>
+  <img id="lb-img" src="" alt=""/>
+  <button id="lb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+
+<!-- User popup menu -->
+<div class="popup-menu" id="user-menu">
+  <div class="popup-profile">
+    <div class="popup-avatar" id="popup-avatar"></div>
+    <div>
+      <div class="popup-name" id="popup-name"></div>
+      <div class="popup-email" id="popup-email"></div>
+    </div>
+  </div>
+  <button class="popup-item" id="change-avatar-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    Change photo
+  </button>
+  <button class="popup-item" id="change-username-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Change username
+  </button>
+  <div class="popup-divider"></div>
+  <button class="popup-item danger" id="signout-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    Sign out
+  </button>
+</div>
+
+<!-- Notifications popup -->
+<div class="popup-menu wide" id="notif-panel">
+  <div class="notif-header">
+    <span>Notifications</span>
+    <button class="notif-clear-btn" id="notif-clear-btn">Clear all</button>
+  </div>
+  <div class="notif-list" id="notif-list">
+    <div class="notif-empty">You're all caught up 🎉</div>
+  </div>
+</div>
+
+<!-- Generic modal (create room, etc.) -->
+<div class="modal-backdrop" id="modal-backdrop" style="display:none">
+  <div class="modal-card" id="modal-card">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title">Dialog</span>
+      <button class="modal-x" id="modal-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<!-- Admin panel modal -->
+<div class="modal-backdrop" id="admin-backdrop" style="display:none">
+  <div class="modal-card wide" id="admin-card">
+    <div class="modal-head">
+      <span class="modal-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;vertical-align:-3px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin Panel
+      </span>
+      <button class="modal-x" id="admin-close-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <div class="admin-tab-bar">
+      <button class="admin-tab active" data-atab="users">👥 Users</button>
+      <button class="admin-tab" data-atab="rooms">📢 Rooms</button>
+      <button class="admin-tab" data-atab="settings">⚙️ Settings</button>
+    </div>
+
+    <!-- Users tab -->
+    <div class="admin-pane" id="admin-pane-users">
+      <div class="admin-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="admin-user-search" placeholder="Search users…"/>
+      </div>
+      <div id="admin-user-list" class="admin-list"></div>
+    </div>
+
+    <!-- Rooms tab -->
+    <div class="admin-pane" id="admin-pane-rooms" style="display:none">
+      <p class="admin-hint">Toggle whether each channel is open for sending messages.</p>
+      <div id="admin-room-list" class="admin-list"></div>
+    </div>
+
+    <!-- Settings tab -->
+    <div class="admin-pane" id="admin-pane-settings" style="display:none">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Open registration</div>
+          <div class="setting-desc">Allow anyone to create a new account</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="s-open-reg" checked/><span class="track"><span class="thumb"></span></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Anyone can create channels</div>
+          <div class="setting-desc">When off, only admin/mods can add channels</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="s-open-rooms" checked/><span class="track"><span class="thumb"></span></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Site name</div>
+          <div class="setting-desc">The name shown in the sidebar and browser tab</div>
+        </div>
+        <input class="modal-input" id="s-site-name" maxlength="32" placeholder="niskychat" style="width:180px;padding:6px 10px;font-size:13px"/>
+      </div>
+      <div class="setting-row col">
+        <div>
+          <div class="setting-label">Server announcement</div>
+          <div class="setting-desc">Pinned banner shown to everyone</div>
+        </div>
+        <textarea id="s-announcement" rows="3" placeholder="Leave blank for none…"></textarea>
+      </div>
+      <div class="setting-row col" style="margin-top:8px">
+        <div>
+          <div class="setting-label">Update popup</div>
+          <div class="setting-desc">Shown to users on next visit when version changes. Users dismiss it until you bump the version.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <div class="field-label" style="margin-bottom:4px">Version tag (bump to re-show)</div>
+              <input class="modal-input" id="s-update-version" maxlength="40" placeholder="e.g. v1.2 or 2025-05-22" style="width:100%;padding:7px 10px;font-size:13px"/>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:4px">Button text</div>
+              <input class="modal-input" id="s-update-btn" maxlength="30" placeholder="Got it" style="width:100%;padding:7px 10px;font-size:13px"/>
+            </div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:4px">Popup title</div>
+            <input class="modal-input" id="s-update-title" maxlength="80" placeholder="What's new in this update" style="width:100%;padding:7px 10px;font-size:13px"/>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:4px">Popup body (use \n for line breaks)</div>
+            <textarea class="modal-input" id="s-update-body" rows="4" placeholder="• New feature one&#10;• Bug fixes&#10;• Performance improvements" style="width:100%;padding:7px 10px;font-size:13px;resize:vertical"></textarea>
+          </div>
+        </div>
+      </div>
+      <button class="admin-save-btn" id="admin-save-settings">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
